@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voxora AI | Voice Studio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0c0b18;
+  color: #ffffff;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #28243d;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #b99cff;
+}
+
+nav a {
+  color: #ddd8ee;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 45px;
+  background: radial-gradient(ellipse at top, #30205a, #0c0b18 65%);
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 55px);
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #b99cff;
+}
+
+.hero p {
+  color: #c4bfd5;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 20px 70px;
+}
+
+.section-title {
+  font-size: 25px;
+  margin: 30px 0 22px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.tool-card {
+  background: #171528;
+  border: 1px solid #302a49;
+  border-radius: 17px;
+  padding: 25px 18px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.tool-card:hover, .tool-card.active {
+  border-color: #a987ff;
+  transform: translateY(-4px);
+  background: #211a39;
+}
+
+.tool-icon {
+  font-size: 32px;
+  margin-bottom: 17px;
+}
+
+.tool-card h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.tool-card p {
+  color: #aaa4bd;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.studio {
+  margin-top: 35px;
+  padding: 30px;
+  background: #171528;
+  border: 1px solid #302a49;
+  border-radius: 20px;
+}
+
+.studio h2 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #aaa4bd;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin: 18px 0 9px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+textarea, select, input[type="file"] {
+  width: 100%;
+  background: #0e0d1b;
+  border: 1px solid #39324f;
+  border-radius: 10px;
+  padding: 14px;
+  color: white;
+  outline: none;
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+select:focus, textarea:focus {
+  border-color: #ad8aff;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  padding: 14px 23px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.primary {
+  background: linear-gradient(90deg, #8055db, #b17aff);
+  color: white;
+  margin-top: 22px;
+}
+
+.primary:hover {
+  opacity: .85;
+}
+
+.secondary {
+  background: #30264c;
+  color: white;
+  margin-top: 15px;
+}
+
+.status {
+  margin-top: 18px;
+  color: #c7adff;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+audio {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.feature {
+  background: #171528;
+  padding: 24px;
+  border-radius: 15px;
+  border: 1px solid #302a49;
+}
+
+.feature h3 {
+  margin: 12px 0;
+}
+
+.feature p {
+  color: #aaa4bd;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  border-top: 1px solid #28243d;
+  color: #9992ac;
+  font-size: 13px;
+}
+
+@media(max-width: 800px) {
+  .tools { grid-template-columns: repeat(2, 1fr); }
+  .features { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 500px) {
+  header { padding: 18px; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  .tools, .options { grid-template-columns: 1fr; }
+  .studio { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎙 VOXORA AI</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#studio">Studio</a>
+    <a href="#features">Features</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Your Story.<br><span>Your Voice. Your Magic.</span></h1>
+  <p>
+    Transform text into beautiful narration, change voices,
+    create character dialogues and bring your stories to life
+    with AI-powered audio tools.
+  </p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title">Explore Voice Studio</h2>
+
+<div class="tools">
+  <div class="tool-card active" onclick="showTool('tts',this)">
+    <div class="tool-icon">📝</div>
+    <h3>Text to Speech</h3>
+    <p>Convert your stories into natural speech.</p>
+  </div>
+
+  <div class="tool-card" onclick="showTool('changer',this)">
+    <div class="tool-icon">🎭</div>
+    <h3>Voice Changer</h3>
+    <p>Transform uploaded audio into another voice.</p>
+  </div>
+
+  <div class="tool-card" onclick="showTool('narrator',this)">
+    <div class="tool-icon">🎧</div>
+    <h3>Story Narrator</h3>
+    <p>Create engaging story narration.</p>
+  </div>
+
+  <div class="tool-card" onclick="showTool('multivoice',this)">
+    <div class="tool-icon">🎬</div>
+    <h3>Multi Voice Studio</h3>
+    <p>Create dialogues with different characters.</p>
+  </div>
+</div>
+
+<section class="studio" id="studio">
+
+<div id="tts">
+  <h2>✨ AI Text to Speech</h2>
+  <p class="subtitle">Turn your written stories into spoken narration.</p>
+
+  <label>Enter your story or script</label>
+  <textarea id="story" placeholder="एक समय की बात है, एक छोटे से गाँव में एक प्यारी सी लड़की रहती थी..."></textarea>
+
+  <div class="options">
+    <div>
+      <label>Select Language</label>
+      <select id="language">
+        <option value="hi-IN">Hindi</option>
+        <option value="en-US">English</option>
+        <option value="mr-IN">Marathi</option>
+        <option value="en-GB">British English</option>
+        <option value="ta-IN">Tamil</option>
+        <option value="te-IN">Telugu</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Voice Style</label>
+      <select id="voiceStyle">
+        <option value="female">Female Narrator</option>
+        <option value="male">Male Narrator</option>
+        <option value="child">Childlike Voice</option>
+        <option value="elderly">Elderly Voice</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Speaking Speed</label>
+      <select id="speed">
+        <option value="0.8">Slow</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.2">Fast</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Voice Pitch</label>
+      <select id="pitch">
+        <option value="0.8">Deep</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.3">High</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="primary" onclick="generateSpeech()">
+    ▶ Generate Narration
+  </button>
+
+  <button class="secondary" onclick="stopSpeech()">
+    ■ Stop Audio
+  </button>
+
+  <div class="status" id="ttsStatus">
+    Ready to create your narration.
+  </div>
+</div>
+
+<div id="changer" hidden>
+  <h2>🎭 AI Voice Changer</h2>
+  <p class="subtitle">Upload your recording and select a target voice.</p>
+
+  <label>Upload your audio file</label>
+  <input type="file" id="audioFile" accept="audio/*">
+
+  <audio id="audioPreview" controls hidden></audio>
+
+  <div class="options">
+    <div>
+      <label>Original Voice</label>
+      <select id="sourceVoice">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Convert Into</label>
+      <select id="targetVoice">
+        <option>Female</option>
+        <option>Male</option>
+        <option>Childlike Voice</option>
+        <option>Deep Male Narrator</option>
+        <option>Soft Female Narrator</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="primary" onclick="convertVoice()">
+    ✨ Convert Voice
+  </button>
+
+  <div class="status" id="changeStatus">
+    Upload audio to get started.
+  </div>
+</div>
+
+<div id="narrator" hidden>
+  <h2>🎧 Story Narrator</h2>
+  <p class="subtitle">Create emotional narration for your stories and videos.</p>
+
+  <label>Paste your story</label>
+  <textarea id="narratorText" placeholder="Paste your Hindi or English story here..."></textarea>
+
+  <label>Choose narration mood</label>
+  <select id="mood">
+    <option>Emotional Storytelling</option>
+    <option>Happy and Energetic</option>
+    <option>Suspense and Mystery</option>
+    <option>Calm and Peaceful</option>
+    <option>Moral Story Narration</option>
+  </select>
+
+  <button class="primary" onclick="narrateStory()">
+    ✨ Create Story Narration
+  </button>
+
+  <div class="status" id="narratorStatus"></div>
+</div>
+
+<div id="multivoice" hidden>
+  <h2>🎬 Multi Voice Studio</h2>
+  <p class="subtitle">Create dialogues for multiple characters.</p>
+
+  <label>Character 1</label>
+  <select>
+    <option>Female Voice</option>
+    <option>Male Voice</option>
+    <option>Childlike Voice</option>
+  </select>
+  <textarea placeholder="Enter character 1 dialogue..."></textarea>
+
+  <label>Character 2</label>
+  <select>
+    <option>Male Voice</option>
+    <option>Female Voice</option>
+    <option>Childlike Voice</option>
+  </select>
+  <textarea placeholder="Enter character 2 dialogue..."></textarea>
+
+  <button class="primary" onclick="alert('Multi-character AI generation will be connected in the next development stage.')">
+    ✨ Generate Character Audio
+  </button>
+</div>
+
+</section>
+
+<h2 class="section-title" id="features">Powerful Audio Features</h2>
+
+<div class="features">
+  <div class="feature">
+    <div class="tool-icon">🌍</div>
+    <h3>Multiple Languages</h3>
+    <p>Create audio in Hindi, English, Marathi and other supported languages.</p>
+  </div>
+
+  <div class="feature">
+    <div class="tool-icon">🎭</div>
+    <h3>Different Voice Styles</h3>
+    <p>Choose character voices, narrators and different speaking styles.</p>
+  </div>
+
+  <div class="feature">
+    <div class="tool-icon">📥</div>
+    <h3>Audio Creation</h3>
+    <p>Preview your generated audio and save your creations.</p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  © 2026 Voxora AI Voice Studio. All rights reserved.
+  <br><br>
+  Create stories. Create voices. Create magic.
+</footer>
+
+<script>
+
+function showTool(tool, card) {
+  ['tts','changer','narrator','multivoice'].forEach(id => {
+    document.getElementById(id).hidden = id !== tool;
+  });
+
+  document.querySelectorAll('.tool-card').forEach(c => {
+    c.classList.remove('active');
+  });
+
+  card.classList.add('active');
+}
+
+function generateSpeech() {
+  const text = document.getElementById('story').value.trim();
+  const status = document.getElementById('ttsStatus');
+
+  if (!text) {
+    status.innerText = "Please enter your story first.";
+    return;
+  }
+
+  if (!('speechSynthesis' in window)) {
+    status.innerText = "Your browser does not support speech synthesis.";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  const lang = document.getElementById('language').value;
+  const style = document.getElementById('voiceStyle').value;
+
+  speech.lang = lang;
+  speech.rate = Number(document.getElementById('speed').value);
+  speech.pitch = Number(document.getElementById('pitch').value);
+
+  const voices = speechSynthesis.getVoices().filter(v =>
+    v.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase())
+  );
+
+  if (voices.length) {
+    let selected = voices[0];
+
+    if (style === 'female') {
+      selected = voices.find(v => /female|woman/i.test(v.name)) || voices[0];
+    }
+
+    if (style === 'male') {
+      selected = voices.find(v => /male|man/i.test(v.name)) || voices[0];
+    }
+
+    speech.voice = selected;
+  }
+
+  speech.onstart = () => {
+    status.innerText = "Your narration is playing...";
+  };
+
+  speech.onend = () => {
+    status.innerText = "Narration completed.";
+  };
+
+  speech.onerror = () => {
+    status.innerText = "Audio playback failed. Try another browser voice.";
+  };
+
+  speechSynthesis.speak(speech);
+}
+
+function stopSpeech() {
+  speechSynthesis.cancel();
+  document.getElementById('ttsStatus').innerText = "Audio stopped.";
+}
+
+document.getElementById('audioFile').addEventListener('change', function() {
+  const file = this.files[0];
+
+  if (file) {
+    const preview = document.getElementById('audioPreview');
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+    document.getElementById('changeStatus').innerText =
+      "Audio uploaded. You can preview your original recording.";
+  }
+});
+
+function convertVoice() {
+  document.getElementById('changeStatus').innerText =
+    "Voice conversion requires connecting the secure AI voice conversion API. This feature will be activated in the next stage.";
+}
+
+function narrateStory() {
+  const text = document.getElementById('narratorText').value.trim();
+
+  if (!text) {
+    document.getElementById('narratorStatus').innerText =
+      "Please enter your story first.";
+    return;
+  }
+
+  document.getElementById('story').value = text;
+  document.getElementById('tts').hidden = false;
+  document.getElementById('narrator').hidden = true;
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tool-card')[0].classList.add('active');
+
+  generateSpeech();
+}
+
+</script>
+
+</body>
+</html>
